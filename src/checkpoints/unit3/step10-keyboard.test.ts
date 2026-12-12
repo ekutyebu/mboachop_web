@@ -12,8 +12,9 @@ test("walk the page with Tab: every stop has a role and a name", async () => {
   const stops = await tabWalk(user);
   const lines = stops.map((s, i) => `Tab ${String(i + 1).padStart(2)}: ${s}`);
   console.log(lines.join("\n"));
-  expect(stops).toHaveLength(17);
+  expect(stops).toHaveLength(18);
   expect(stops).toContain('button "Clear basket"');
+  expect(stops).toContain('textbox "Note Ndolè plantain"');
   expect(stops).not.toContain('button "Add Bar frais"'); // disabled
   expect(stops.slice(-3)).toEqual([
     'button "One fewer Ndolè plantain"',
@@ -45,4 +46,22 @@ test("Clear basket empties the basket, announces it, and moves focus to the head
     "Basket cleared, basket empty",
   );
   expect(screen.getByRole("heading", { name: "Basket" })).toHaveFocus();
+});
+
+test("line note input saves and clears notes via setNote", async () => {
+  const widget = mountPage([{ productId: ndole.id, quantity: 1 }]);
+  const user = userEvent.setup();
+  const noteBox = screen.getByRole("textbox", { name: "Note Ndolè plantain" });
+  await user.type(noteBox, "no chilli");
+  await user.tab();
+  expect(widget.basket()[0].note).toBe("no chilli");
+  expect(screen.getByRole("status")).toHaveTextContent(
+    "Note saved for Ndolè plantain",
+  );
+  await user.clear(noteBox);
+  await user.tab();
+  expect("note" in widget.basket()[0]).toBe(false);
+  expect(screen.getByRole("status")).toHaveTextContent(
+    "Note cleared for Ndolè plantain",
+  );
 });

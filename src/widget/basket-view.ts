@@ -32,7 +32,9 @@ function newLine(product: Product): HTMLLIElement {
     $(li, `[data-action="${action}"]`).setAttribute("aria-label", text);
   label("decrease", `One fewer ${product.name}`);
   label("increase", `One more ${product.name}`);
-  $(li, ".for").textContent = ` ${product.name}`;
+  for (const span of li.querySelectorAll(".for")) {
+    span.textContent = ` ${product.name}`;
+  }
   return li;
 }
 
@@ -41,6 +43,10 @@ function fillLine(li: HTMLElement, line: BasketLine, price: number): void {
   const amount = $<HTMLDataElement>(li, ".amount");
   amount.value = String(price * line.quantity);
   amount.textContent = formatFcfa(price * line.quantity);
+  const note = li.querySelector<HTMLInputElement>('input[name="note"]');
+  if (note && document.activeElement !== note) {
+    note.value = line.note ?? "";
+  }
 }
 // #endregion line
 

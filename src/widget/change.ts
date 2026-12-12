@@ -6,6 +6,8 @@ import type { BasketError } from "../basket/basket.ts";
 export type BasketChange =
   | { kind: "added" | "changed"; name: string; quantity: number; total: number }
   | { kind: "removed"; name: string; index: number; total: number }
+  | { kind: "noted"; name: string; note: string }
+  | { kind: "note-refused"; name: string }
   | { kind: "cleared" }
   | { kind: "refused"; name: string; error: BasketError };
 

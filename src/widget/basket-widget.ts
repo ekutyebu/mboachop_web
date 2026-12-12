@@ -8,6 +8,7 @@ import {
   type Basket,
   type BasketResult,
 } from "../basket/basket.ts";
+import { setNote } from "../basket/note.ts";
 import { priceIndex, totals } from "../basket/totals.ts";
 import type { Product } from "../model/catalogue.ts";
 import { findParts, renderBasket } from "./basket-view.ts";
@@ -89,6 +90,21 @@ export function mountBasketWidget(
     }));
   });
   // #endregion clicks
+
+  parts.lines.addEventListener("change", (event) => {
+    const input = event.target;
+    if (!(input instanceof HTMLInputElement) || input.name !== "note") return;
+    const product = byId.get(input.closest("li")?.dataset.productId ?? "");
+    if (!product) return;
+    const result = setNote(basket, product.id, input.value);
+    if (!result.ok) {
+      tell({ kind: "note-refused", name: product.name });
+      return;
+    }
+    basket = result.basket;
+    renderBasket(parts, basket, products);
+    tell({ kind: "noted", name: product.name, note: input.value.trim() });
+  });
 
   // #region toolbar
   initToolbar(parts.toolbar, (filter) => applyFilter(parts.catalogue, filter));
