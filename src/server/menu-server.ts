@@ -31,7 +31,16 @@ export function menuServer(menu: VendorMenu): Server {
       return;
     }
 
-    // Route 2: Fallback 404 following the platform JSON error contract.
+    // Route 2: JSON representation of the vendor menu.
+    if (request.method === "GET" && request.url === "/menu.json") {
+      response.writeHead(200, {
+        "Content-Type": "application/json; charset=utf-8",
+      });
+      response.end(JSON.stringify(menu));
+      return;
+    }
+
+    // Route 3: Fallback 404 following the platform JSON error contract.
     response.writeHead(404, { "Content-Type": "application/json" });
     response.end(JSON.stringify({ detail: "Not Found" }));
   });
