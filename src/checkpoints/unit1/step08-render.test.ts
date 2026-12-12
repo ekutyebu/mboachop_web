@@ -34,3 +34,11 @@ test("keyboard: Tab, Enter on 'Spicy only' keeps the two spicy meals", async () 
   await user.keyboard(" "); // Space toggles it back
   expect(names()).toHaveLength(4);
 });
+
+test("shows Open now during opening hours and Closed outside them", () => {
+  const app = document.querySelector<HTMLElement>("#app")!;
+  renderMenu(app, readMenu(), "12:00");
+  expect(screen.getByRole("banner")).toHaveTextContent("Open now");
+  renderMenu(app, readMenu(), "22:00");
+  expect(screen.getByRole("banner")).toHaveTextContent("Closed");
+});

@@ -1,5 +1,6 @@
 import type { MenuItem, VendorMenu } from "../lib/menu.ts";
 import { formatFcfa } from "../lib/money.ts";
+import { isOpenAt } from "../lib/opening.ts";
 import { formatPhone, tagline } from "../lib/text.ts";
 
 // #region helpers
@@ -21,10 +22,25 @@ function row(item: MenuItem): HTMLLIElement {
 }
 // #endregion helpers
 
+function currentTime(now = new Date()): string {
+  const hh = String(now.getHours()).padStart(2, "0");
+  const mm = String(now.getMinutes()).padStart(2, "0");
+  return `${hh}:${mm}`;
+}
+
 // #region render
-export function renderMenu(root: HTMLElement, menu: VendorMenu): void {
+export function renderMenu(
+  root: HTMLElement,
+  menu: VendorMenu,
+  time = currentTime(),
+): void {
   const header = el("header");
-  header.append(el("h1", menu.vendor.name), el("p", tagline(menu)));
+  const statusText = isOpenAt(menu.vendor, time) ? "Open now" : "Closed";
+  header.append(
+    el("h1", menu.vendor.name),
+    el("p", tagline(menu)),
+    el("p", statusText),
+  );
 
   const title = el("h2", "Menu");
   title.id = "menu-title";
