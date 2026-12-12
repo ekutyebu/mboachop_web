@@ -99,6 +99,12 @@ export function mountBasketWidget(
   // #region focus
   connectFocus(root, parts.lines, parts.heading);
   // #endregion focus
+  parts.clear.addEventListener("click", () => {
+    if (basket.length === 0) return;
+    basket = emptyBasket;
+    renderBasket(parts, basket, products);
+    tell({ kind: "cleared" });
+  });
   connectEscape(parts.catalogue);
   connectDeleteKey(parts.lines);
   return { basket: () => basket, parts };

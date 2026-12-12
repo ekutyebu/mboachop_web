@@ -22,6 +22,8 @@ export function connectFocus(
   root.addEventListener("basketchange", ({ detail }) => {
     if (detail.kind === "removed") {
       focusAfterRemoval(lines, detail.index, heading);
+    } else if (detail.kind === "cleared") {
+      heading.focus();
     }
   });
 }

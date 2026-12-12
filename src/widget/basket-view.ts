@@ -14,6 +14,7 @@ export function findParts(root: ParentNode) {
     catalogue: $(root, "#catalogue"),
     heading: $(root, "#basket-title"),
     empty: $(root, ".empty"),
+    clear: $<HTMLButtonElement>(root, '[data-action="clear"]'),
     lines: $(root, "#lines"),
     totals: $(root, ".totals"),
     status: $(root, "#status"),
@@ -64,6 +65,7 @@ export function renderBasket(
     fillLine(li, line, product.priceFcfa);
   }
   parts.empty.hidden = basket.length > 0;
+  parts.clear.disabled = basket.length === 0;
   const sum = totals(basket, prices);
   for (const key of ["items", "delivery", "total"] as const) {
     const cell = $(parts.totals, `[data-total="${key}"]`);

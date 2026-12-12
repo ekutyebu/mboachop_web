@@ -20,6 +20,8 @@ export function message(change: BasketChange): string {
       return `${change.name} now ${change.quantity}, ${total(change)}`;
     case "removed":
       return `${change.name} removed, ${total(change)}`;
+    case "cleared":
+      return "Basket cleared, basket empty";
     case "refused":
       return `${change.name}: ${PROBLEMS[change.error]}`;
   }
