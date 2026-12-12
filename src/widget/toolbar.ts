@@ -11,6 +11,15 @@ export function applyFilter(catalogue: HTMLElement, filter: Filter): void {
     li.hidden = filter !== "all" && li.dataset.type !== filter;
   }
 }
+
+export function setToolbarFilter(toolbar: HTMLElement, filter: Filter): void {
+  const buttons = [...toolbar.querySelectorAll("button")];
+  for (const b of buttons) {
+    const active = b.dataset.filter === filter;
+    b.setAttribute("aria-pressed", String(active));
+    b.tabIndex = active ? 0 : -1;
+  }
+}
 // #endregion filter
 
 // #region roving

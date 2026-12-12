@@ -2,6 +2,8 @@ import { screen, within } from "@testing-library/dom";
 import userEvent from "@testing-library/user-event";
 import { mountPage } from "./page.ts";
 
+beforeEach(() => localStorage.clear());
+
 const filterButtons = () =>
   within(screen.getByRole("toolbar", { name: "Show" })).getAllByRole("button");
 const tabIndexes = () => filterButtons().map((b) => b.tabIndex);
@@ -47,4 +49,16 @@ test("Home, End and wrapping around", async () => {
   expect(screen.getByRole("button", { name: "All" })).toHaveFocus();
   await user.keyboard("{End} "); // Space presses Produce
   expect(shown()).toHaveLength(6); // six produce, Bar frais included
+});
+
+test("remembers the chosen filter across remounts", async () => {
+  mountPage();
+  const user = userEvent.setup();
+  await user.click(screen.getByRole("button", { name: "Meals" }));
+  mountPage();
+  expect(screen.getByRole("button", { name: "Meals" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  expect(shown()).toHaveLength(6);
 });

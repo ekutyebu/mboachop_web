@@ -9,6 +9,7 @@ import {
   type BasketResult,
 } from "../basket/basket.ts";
 import { setNote } from "../basket/note.ts";
+import { lastFilter, rememberFilter } from "../lib/filter-pref.ts";
 import { priceIndex, totals } from "../basket/totals.ts";
 import type { Product } from "../model/catalogue.ts";
 import { findParts, renderBasket } from "./basket-view.ts";
@@ -18,7 +19,7 @@ import { connectFocus } from "./focus.ts";
 import { connectEscape } from "./escape.ts";
 import { connectDeleteKey } from "./delete-key.ts";
 import { connectStatus } from "./messages.ts";
-import { applyFilter, initToolbar } from "./toolbar.ts";
+import { applyFilter, initToolbar, setToolbarFilter } from "./toolbar.ts";
 
 export function mountBasketWidget(
   root: HTMLElement,
@@ -107,7 +108,15 @@ export function mountBasketWidget(
   });
 
   // #region toolbar
-  initToolbar(parts.toolbar, (filter) => applyFilter(parts.catalogue, filter));
+  const initialFilter = lastFilter();
+  if (initialFilter) {
+    setToolbarFilter(parts.toolbar, initialFilter);
+    applyFilter(parts.catalogue, initialFilter);
+  }
+  initToolbar(parts.toolbar, (filter) => {
+    applyFilter(parts.catalogue, filter);
+    rememberFilter(filter);
+  });
   // #endregion toolbar
   // #region status
   connectStatus(root, parts.status);
