@@ -24,16 +24,6 @@
       "servedHot": true
     },
     {
-      "id": "c0179be2-e631-5719-aa93-d6b2389c37b9",
-      "type": "Meal",
-      "name": "Mbongo",
-      "priceFcfa": 5000,
-      "available": true,
-      "portion": "SINGLE",
-      "spicy": true,
-      "servedHot": true
-    },
-    {
       "id": "997379ed-830b-5a58-9ea8-03c60a713afe",
       "type": "Meal",
       "name": "Eru et water-fufu",
