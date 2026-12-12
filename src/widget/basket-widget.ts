@@ -14,6 +14,8 @@ import { findParts, renderBasket } from "./basket-view.ts";
 import { renderCatalogue } from "./catalogue.ts";
 import type { BasketChange } from "./change.ts";
 import { connectFocus } from "./focus.ts";
+import { connectEscape } from "./escape.ts";
+import { connectDeleteKey } from "./delete-key.ts";
 import { connectStatus } from "./messages.ts";
 import { applyFilter, initToolbar } from "./toolbar.ts";
 
@@ -97,5 +99,7 @@ export function mountBasketWidget(
   // #region focus
   connectFocus(root, parts.lines, parts.heading);
   // #endregion focus
+  connectEscape(parts.catalogue);
+  connectDeleteKey(parts.lines);
   return { basket: () => basket, parts };
 }
